@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỳ Thi Tốt Nghiệp THPT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. CẤU HÌNH CHUNG (RESET & BASE STYLES)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #9bc6f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ==========================================================================
+           2. KHUNG TRANG SÁCH (BOOK CONTAINER)
+           ========================================================================== */
+        .book-container {
+            background-color: #6da2e2;
+            padding: 25px 20px 45px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+        }
+
+        .book-pages {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .book-pages::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 20px;
+            background-color: #6da2e2;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        /* ==========================================================================
+           3. PHẦN TIÊU ĐỀ (HEADER)
+           ========================================================================== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .graduation-cap-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #0c5799;
+            clip-path: polygon(50% 0%, 100% 35%, 50% 70%, 0% 35%);
+        }
+
+        .brand-title {
+            color: #0a4f96;
+            text-transform: uppercase;
+        }
+
+        .brand-title h1 {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .header-right .idea-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #e1f0ff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #0a4f96;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           4. BỐ CỤC NỘI DUNG CHÍNH (MAIN CONTENT)
+           ========================================================================== */
+        .main-content {
+            display: flex;
+            gap: 60px;
+        }
+
+        .divider {
+            width: 1px;
+            background-color: #e8e8e8;
+            align-self: stretch;
+        }
+
+        .left-column, .right-column {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #333333;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           5. THIẾT KẾ FORM ĐĂNG NHẬP (CỘT TRÁI)
+           ========================================================================== */
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #444444;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #dd4b39;
+            margin-left: 3px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #0a4f96;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 12px;
+            top: 35px;
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .captcha-box {
+            background-color: #f5f8fd;
+            border: 1px dashed #adcaed;
+            padding: 8px 25px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a62ad;
+            letter-spacing: 5px;
+            font-style: italic;
+            user-select: none;
+            border-radius: 4px;
+        }
+
+        .refresh-captcha {
+            font-size: 22px;
+            color: #333;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .forgot-password {
+            display: inline-block;
+            color: #333333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #0a58a6;
+            color: #ffffff;
+            border: none;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            background-color: #084685;
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: #0a58a6;
+            border: 1px solid #0a58a6;
+        }
+
+        .btn-outline:hover {
+            background-color: #f0f6ff;
+        }
+
+        /* ==========================================================================
+           6. KHỐI THÔNG BÁO (CỘT PHẢI)
+           ========================================================================== */
+        .notice-content p {
+            font-size: 14px;
+            color: #333333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* ==========================================================================
+           7. PHẦN CHÂN TRANG (FOOTER)
+           ========================================================================== */
+        .footer-hotline {
+            text-align: center;
+            margin-top: 25px;
+            color: #222222;
+            font-size: 15px;
+        }
+
+        .footer-hotline strong {
+            font-size: 16px;
+            color: #000000;
+        }
+
+        /* 
+           8. ĐÁP ỨNG DI ĐỘNG (RESPONSIVE)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .divider {
+                display: none;
+            }
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .header-left {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        <div class="book-pages">
+            
+            <header class="header">
+                <div class="header-left">
+                    <div class="graduation-cap-icon"></div>
+                    <div class="brand-title">
+                        <h1>Bộ Giáo dục và Đào tạo</h1>
+                        <h2>Kỳ thi tốt nghiệp THPT</h2>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="idea-icon"></div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                
+                <section class="left-column">
+                    <h3 class="section-title">Đăng nhập</h3>
+                    
+                    <form id="loginForm">
+                        
+                        <div class="form-group">
+                            <label>Số CCCD/CMND/ĐDCN <span class="required">(*)</span></label>
+                            <input type="text" id="cccd" class="form-control" placeholder="Số CCCD/CMND/ĐDCN" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mã đăng nhập <span class="required">(*)</span></label>
+                            <input type="password" id="password" class="form-control" placeholder="Mã đăng nhập" required>
+                            <span class="eye-icon">👁</span>
+                        </div>
+
+                        <div class="captcha-container">
+                            <div class="captcha-box">5FJP0</div>
+                            <div class="refresh-captcha" title="Đổi mã khác">🔄</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mã xác nhận <span class="required">(*)</span></label>
+                            <input type="text" id="captcha" class="form-control" placeholder="Mã xác nhận" required>
+                        </div>
+
+                        <a href="#" class="forgot-password">Quên mã đăng nhập ?</a>
+
+                        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                        <button type="button" class="btn btn-outline">Đăng nhập Cổng dịch vụ công quốc gia</button>
+                        
+                    </form>
+                </section>
+
+                <div class="divider"></div>
+
+                <section class="right-column">
+                    <h3 class="section-title">Thông báo</h3>
+                    <div class="notice-content">
+                        <p>
+                            Thí sinh đăng ký dự thi (ĐKDT) trực tuyến để xét công nhận tốt nghiệp chính thức trên hệ thống từ ngày <strong>24/04/2026</strong> đến <strong>17h00 ngày 05/05/2026</strong>.
+                        </p>
+                        <p>
+                            Thí sinh tự do (đã tốt nghiệp THPT, trung cấp) chỉ đăng ký xét tuyển nộp phiếu đăng ký dự thi để xét tuyển về các điểm TNHS để các điểm TNHS nhập thông tin lên hệ thống từ ngày <strong>1/5/2026</strong> đến ngày <strong>20/5/2026</strong>.
+                        </p>
+                    </div>
+                </section>
+                
+            </main>
+        </div>
+
+        <div class="footer-hotline">
+            Hotline <strong>1800 8000 nhánh số 2</strong>
+        </div>
+    </div>
+
+    <script>
+        // Lấy đối tượng form thông qua ID
+        const loginForm = document.getElementById('loginForm');
+
+        // Lắng nghe sự kiện "submit" khi người dùng nhấn nút Đăng nhập
+        loginForm.addEventListener('submit', function(event) {
+            // Lệnh này giúp ngăn chặn form load lại trang (hành vi mặc định của thẻ form)
+            event.preventDefault();
+
+            // Lấy giá trị từ các ô nhập liệu
+            const cccdValue = document.getElementById('cccd').value.trim();
+            const passwordValue = document.getElementById('password').value.trim();
+            const captchaValue = document.getElementById('captcha').value.trim();
+
+            // Kiểm tra điều kiện cơ bản (nếu các ô không rỗng)
+            if (cccdValue !== "" && passwordValue !== "" && captchaValue !== "") {
+                // Hiển thị hộp thoại thông báo đăng nhập thành công
+                alert(" Đăng nhập thành công!");
+                
+                // Bạn có thể chuyển hướng trang tại đây nếu muốn bằng cách bỏ dấu chú thích dòng dưới:
+                // window.location.href = "trang-chu.html";
+            }
+        });
+    </script>
+
+</body>
+</html>
